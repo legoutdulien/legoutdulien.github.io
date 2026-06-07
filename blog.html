@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Le Goût du Lien</title>
+<meta name="description" content="Conseils cuisine, batch cooking, organisation des repas et vie du réseau Le Goût du Lien.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand-text">Le Goût du <span class="accent">Lien</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="notre-histoire.html">Notre histoire</a></li>
+      <li><a href="trouver-une-cuisiniere.html">Trouver une cuisinière</a></li>
+      <li><a href="rejoindre-le-reseau.html">Rejoindre le réseau</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="trouver-une-cuisiniere.html" class="btn btn-primary">Trouver une cuisinière</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero" style="--hero-img:url('images/17.png')">
+  <span class="eyebrow">Le blog</span>
+  <h1>Conseils, recettes &amp; vie du réseau</h1>
+  <p>Astuces de batch cooking, organisation des repas, portraits de cuisinières et actualités du Goût du Lien.</p>
+</section>
+
+<section>
+  <div class="container grid grid-3">
+
+    <article class="cook-card">
+      <img src="images/5554.jpg" alt="Alimentation des seniors">
+      <div class="body">
+        <div class="loc">Nutrition</div>
+        <h3>Les secrets de l'alimentation à partir de 60 ans</h3>
+        <p>Besoins nutritionnels, risques de carence et aliments recommandés pour bien manger après 60 ans.</p>
+        <p style="margin-top:14px"><a href="post-1.html" class="btn btn-outline" style="padding:8px 20px">Lire l'article</a></p>
+      </div>
+    </article>
+
+    <article class="cook-card">
+      <img src="images/pexels-photo-8970311-8970311.jpg" alt="Avance immédiate URSSAF">
+      <div class="body">
+        <div class="loc">Crédit d'impôt</div>
+        <h3>Le service Avance immédiate pour les clients de mandataires</h3>
+        <p>Conditions, plafonds et fonctionnement de l'avance immédiate de crédit d'impôt de l'URSSAF.</p>
+        <p style="margin-top:14px"><a href="post-2.html" class="btn btn-outline" style="padding:8px 20px">Lire l'article</a></p>
+      </div>
+    </article>
+
+    <article class="cook-card">
+      <img src="images/pexels-photo-6963857-6963857.jpg" alt="Crédit d'impôt services à la personne">
+      <div class="body">
+        <div class="loc">Crédit d'impôt</div>
+        <h3>Comment fonctionne le crédit d'impôt lié aux services à la personne ?</h3>
+        <p>50 % de crédit d'impôt, avance immédiate : tout comprendre en 5 étapes simples.</p>
+        <p style="margin-top:14px"><a href="post-3.html" class="btn btn-outline" style="padding:8px 20px">Lire l'article</a></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Envie de mieux manger au quotidien ?</h2>
+    <p>Trouvez une cuisinière près de chez vous et laissez-vous guider.</p>
+    <div class="btn-group">
+      <a href="trouver-une-cuisiniere.html" class="btn btn-ghost">Trouver une cuisinière</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand-text">Le Goût du <span class="accent">Lien</span></a>
+      <p>Le réseau de cuisinières à domicile locales et engagées, pour aider les familles à mieux manger au quotidien.</p>
+      <div class="social">
+        <a href="https://instagram.com/legoutdulien" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="#fff" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Le réseau</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="notre-histoire.html">Notre histoire</a></li>
+        <li><a href="trouver-une-cuisiniere.html">Trouver une cuisinière</a></li>
+        <li><a href="rejoindre-le-reseau.html">Rejoindre le réseau</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="credit-impot.html">Crédit d'impôt &amp; avance immédiate</a></li>
+        <li><a href="mailto:legoutdulien.contact@gmail.com">Nous contacter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">© <span id="year">2026</span> Le Goût du Lien — Tous droits réservés.</div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

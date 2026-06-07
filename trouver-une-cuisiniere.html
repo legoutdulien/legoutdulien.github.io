@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trouver une cuisinière — Le Goût du Lien</title>
+<meta name="description" content="Découvrez les cuisinières du réseau Le Goût du Lien près de chez vous : leur parcours, leurs spécialités et leurs valeurs.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand-text">Le Goût du <span class="accent">Lien</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="notre-histoire.html">Notre histoire</a></li>
+      <li><a href="trouver-une-cuisiniere.html">Trouver une cuisinière</a></li>
+      <li><a href="rejoindre-le-reseau.html">Rejoindre le réseau</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="trouver-une-cuisiniere.html" class="btn btn-primary">Trouver une cuisinière</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero" style="--hero-img:url('images/7.png')">
+  <span class="eyebrow">Trouver une cuisinière</span>
+  <h1>Une cuisinière de confiance, près de chez vous</h1>
+  <p>Derrière chaque profil, une personne passionnée qui vient cuisiner chez vous des repas faits maison. Faites connaissance avec les cuisinières du réseau.</p>
+</section>
+
+<section>
+  <div class="container section-head">
+    <span class="eyebrow">Nos cuisinières</span>
+    <h2>Des visages, des parcours, une même passion</h2>
+  </div>
+  <div class="container grid grid-3">
+
+    <div class="cook-card">
+      <img src="images/11673.jpg" alt="Alizée, cuisinière">
+      <div class="body">
+        <h3>Alizée</h3>
+        <div class="loc">📍 Fondatrice du réseau</div>
+        <p>Passionnée depuis toujours, Alizée a créé Le Goût du Lien pour aider les familles à mieux manger. Une cuisine généreuse, de saison et pleine de bonnes idées.</p>
+        <div class="tags"><span class="tag">Cuisine de saison</span><span class="tag">Batch cooking</span></div>
+      </div>
+    </div>
+
+    <div class="cook-card">
+      <img src="images/jenny.jpg" alt="Jenny, cuisinière" style="object-position:center 15%" onerror="this.onerror=null;this.src='images/g1d765ffadb1.jpg'">
+      <div class="body">
+        <h3>Jenny</h3>
+        <div class="loc">📍 Cuisinière partenaire</div>
+        <p>Passionnée de cuisine, Jenny mitonne des petits plats réconfortants et adore adapter ses recettes aux goûts de chaque famille.</p>
+        <div class="tags"><span class="tag">Cuisine familiale</span><span class="tag">Plats mijotés</span></div>
+      </div>
+    </div>
+
+    <div class="cook-card">
+      <img src="images/oceane.jpg" alt="Océane, cuisinière" style="object-position:center 38%" onerror="this.onerror=null;this.src='images/pexels-photo-2092906-2092906.jpg'">
+      <div class="body">
+        <h3>Océane</h3>
+        <div class="loc">📍 Cuisinière partenaire</div>
+        <p>Curieuse et créative, Océane aime revisiter les classiques et faire voyager les papilles avec des recettes du monde.</p>
+        <div class="tags"><span class="tag">Cuisine du monde</span><span class="tag">Batch cooking</span></div>
+      </div>
+    </div>
+
+  </div>
+  <p class="center" style="color:var(--muted);margin-top:30px">Les photos et présentations sont à personnaliser&nbsp;: remplacez-les par les vrais portraits de chaque cuisinière du réseau.</p>
+</section>
+
+<section class="soft" id="rappel">
+  <div class="container" style="max-width:680px">
+    <div class="section-head" style="margin-bottom:28px">
+      <span class="eyebrow">Être rappelé(e)</span>
+      <h2>Vous souhaitez une cuisinière près de chez vous ?</h2>
+      <p class="lead">Laissez-nous vos coordonnées, nous vous rappelons rapidement pour trouver la cuisinière la plus proche.</p>
+    </div>
+    <form class="card form-card" onsubmit="return demanderRappel(event)">
+      <div class="form-grid">
+        <label class="full">Prénom et nom<input type="text" id="r-nom" required></label>
+        <label>Téléphone<input type="tel" id="r-tel" required></label>
+        <label>Ville ou code postal<input type="text" id="r-ville"></label>
+        <label class="full">E-mail (facultatif)<input type="email" id="r-email"></label>
+        <label class="full">Votre message (facultatif)<textarea id="r-msg" rows="3" placeholder="Vos besoins, le nombre de personnes, vos disponibilités…"></textarea></label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:18px;width:100%">Être rappelé(e)</button>
+      <p style="color:var(--muted);font-size:.82rem;margin:14px 0 0;text-align:center">Votre messagerie s'ouvrira pour finaliser l'envoi.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand-text">Le Goût du <span class="accent">Lien</span></a>
+      <p>Le réseau de cuisinières à domicile locales et engagées, pour aider les familles à mieux manger au quotidien.</p>
+      <div class="social">
+        <a href="https://instagram.com/legoutdulien" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="#fff" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Le réseau</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="notre-histoire.html">Notre histoire</a></li>
+        <li><a href="trouver-une-cuisiniere.html">Trouver une cuisinière</a></li>
+        <li><a href="rejoindre-le-reseau.html">Rejoindre le réseau</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="credit-impot.html">Crédit d'impôt &amp; avance immédiate</a></li>
+        <li><a href="mailto:legoutdulien.contact@gmail.com">Nous contacter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">© <span id="year">2026</span> Le Goût du Lien — Tous droits réservés.</div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Adresse qui reçoit les demandes de rappel — à remplacer par votre e-mail
+  var EMAIL_RAPPEL = "legoutdulien.contact@gmail.com";
+
+  function demanderRappel(e) {
+    e.preventDefault();
+    var nom   = document.getElementById('r-nom').value.trim();
+    var tel   = document.getElementById('r-tel').value.trim();
+    var ville = document.getElementById('r-ville').value.trim();
+    var email = document.getElementById('r-email').value.trim();
+    var msg   = document.getElementById('r-msg').value.trim();
+
+    var sujet = "Demande de rappel — " + (nom || "");
+    var corps =
+      "Prénom et nom : " + nom + "\n" +
+      "Téléphone : " + tel + "\n" +
+      "Ville / Code postal : " + ville + "\n" +
+      "E-mail : " + email + "\n\n" +
+      "Message :\n" + msg + "\n";
+
+    window.location.href = "mailto:" + EMAIL_RAPPEL +
+      "?subject=" + encodeURIComponent(sujet) +
+      "&body=" + encodeURIComponent(corps);
+    return false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocole Cuisinière — Le Goût du Lien</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#104d31; --green-dark:#0c3824; --sage:#dfe9db; --cream:#f2f6f0;
+  --orange:#f78a0c; --orange-dark:#e4760a; --orange-soft:#fff4e6;
+  --red:#b5402f; --red-soft:#f9ece9;
+  --ink:#22332b; --text:#3f4a44; --muted:#5c6660;
+  --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);color:var(--text);background:#e7ebe6;line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--font);color:var(--ink);line-height:1.2;font-weight:800;}
+
+.toolbar{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;}
+.toolbar span{font-weight:600;}
+.toolbar button{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--orange);color:#fff;padding:10px 22px;border-radius:999px;}
+.toolbar button:hover{background:var(--orange-dark);}
+
+.page{width:210mm;min-height:297mm;margin:22px auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18);}
+.pad{padding:20mm 22mm 22mm;}
+.topbar{height:8px;background:linear-gradient(90deg,var(--green),var(--orange));}
+.brand{font-weight:800;font-size:20px;color:var(--green);}.brand .a{color:var(--orange);}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700;color:var(--green-dark);background:var(--sage);padding:6px 14px;border-radius:999px;}
+.eyebrow.o{color:var(--orange-dark);background:var(--orange-soft);}
+.accent-line{width:60px;height:4px;background:var(--orange);border-radius:2px;margin:16px 0;}
+
+/* COUVERTURE — identique à la plaquette */
+.cover{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--sage),var(--cream) 50%,#fff);}
+.cover .ctop{padding:18mm 22mm 0;}
+.cover .cmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8mm 22mm;}
+.cover h1{color:var(--green);font-size:52px;margin-top:14px;}
+.cover .sub{color:var(--muted);font-size:18px;max-width:150mm;margin-top:14px;}
+.cover .objbox{margin:16mm 0 0;background:#fff;border:2px solid var(--orange);border-radius:16px;padding:22px 26px;box-shadow:0 8px 22px rgba(16,49,32,.10);max-width:150mm;}
+.cover .objbox h3{color:var(--orange-dark);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.cover .objbox .res{display:flex;gap:10px;flex-wrap:wrap;}
+.cover .objbox .res span{background:var(--cream);border:1px solid var(--sage);border-radius:999px;padding:9px 18px;font-weight:700;color:var(--green);font-size:14px;}
+.cover .cfoot{margin-top:auto;background:var(--green);color:#eef3ee;padding:14px 22mm;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;}
+.cover .cfoot b{color:#fff;}
+
+/* En-tête de page */
+.phead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sage);padding-bottom:10px;margin-bottom:18px;}
+.phead .brand{font-size:15px;}
+.phead .tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+
+/* Section : titre numéroté, lecture fluide */
+.sec{margin-bottom:22px;}
+.sec:last-child{margin-bottom:0;}
+.sechead{display:flex;align-items:center;gap:13px;margin-bottom:10px;}
+.sechead .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}
+.sechead h2{font-size:20px;}
+.sec > p{font-size:14px;margin-bottom:6px;}
+.sub-h{font-weight:700;color:var(--green-dark);font-size:13.5px;margin:14px 0 6px;}
+.note{font-size:13px;color:var(--muted);margin-top:6px;}
+
+ul.clean{list-style:none;display:grid;gap:7px;margin:4px 0 0;}
+ul.clean li{position:relative;padding-left:22px;font-size:14px;color:var(--text);}
+ul.clean li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--orange);}
+
+ul.do,ul.dont{list-style:none;display:grid;gap:7px;margin-top:4px;}
+ul.do li,ul.dont li{position:relative;padding-left:30px;font-size:14px;}
+ul.do li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+ul.dont li::before{content:"\2715";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+ol.order{list-style:none;counter-reset:o;display:grid;gap:8px;margin:4px 0 0;}
+ol.order li{position:relative;padding-left:38px;font-size:14px;font-weight:600;color:var(--ink);}
+ol.order li::before{counter-increment:o;content:counter(o);position:absolute;left:0;top:-1px;width:25px;height:25px;border-radius:8px;background:var(--orange);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+
+.callout{border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:12px;font-size:13.5px;color:var(--ink);}
+.callout.crit{border-color:var(--red);background:var(--red-soft);}
+.callout .lbl{display:block;font-weight:800;color:var(--orange-dark);text-transform:uppercase;letter-spacing:.5px;font-size:11.5px;margin-bottom:8px;}
+.callout.crit .lbl{color:var(--red);}
+
+.kit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px;}
+.kit div{background:var(--cream);border:1px solid var(--sage);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center;}
+
+/* Frise des 3h */
+.tl{display:grid;gap:10px;margin-top:8px;}
+.tlrow{display:grid;grid-template-columns:36mm 1fr;border:1px solid var(--sage);border-radius:12px;overflow:hidden;}
+.tlrow .t{background:var(--green);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:center;}
+.tlrow .t b{font-size:15px;}
+.tlrow .t span{font-size:11px;color:#cfe0d4;margin-top:2px;}
+.tlrow .c{padding:13px 16px;}
+.tlrow .c h4{font-size:14.5px;margin-bottom:5px;color:var(--green-dark);}
+
+.quote{background:var(--green);color:#fff;border-radius:16px;padding:24px 28px;margin:6px 0 0;}
+.quote .ph{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#bcd0c2;margin-bottom:10px;font-weight:700;}
+.quote p{font-size:19px;font-style:italic;line-height:1.45;}
+
+.valid{background:var(--cream);border:1px solid var(--sage);border-radius:14px;padding:18px 22px;margin-top:18px;}
+.valid h3{color:var(--green);font-size:16px;margin-bottom:10px;}
+
+.endline{text-align:center;margin-top:20px;color:var(--green);font-weight:800;font-size:17px;}
+
+.footer-note{position:absolute;bottom:11mm;left:22mm;right:22mm;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);border-top:1px solid var(--sage);padding-top:8px;}
+
+@media print{
+  body{background:#fff;}
+  .toolbar{display:none;}
+  .page{margin:0;box-shadow:none;width:auto;min-height:auto;page-break-after:always;}
+  .page:last-child{page-break-after:auto;}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Protocole Cuisinière — Le Goût du Lien</span>
+  <button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+</div>
+
+<!-- PAGE 1 — COUVERTURE (identique à la plaquette) -->
+<section class="page cover">
+  <div class="topbar"></div>
+  <div class="ctop">
+    <div class="brand">Le Goût du <span class="a">Lien</span></div>
+  </div>
+  <div class="cmid">
+    <span class="eyebrow o">Document interne — Réseau LGDL</span>
+    <h1>Protocole Cuisinière</h1>
+    <div class="accent-line"></div>
+    <p class="sub">La méthode des sessions de batch cooking Le Goût du Lien : une prestation autonome, efficace et constante, claire et duplicable.</p>
+    <div class="objbox">
+      <h3>Résultat attendu d'une prestation</h3>
+      <div class="res"><span>5 plats en 3 h</span><span>Cuisine impeccable</span><span>Cliente satisfaite &amp; fidélisée</span></div>
+    </div>
+  </div>
+  <div class="cfoot">
+    <span>🌐 <b>legoutdulien.com</b></span>
+    <span>✉️ <b>legoutdulien.contact@gmail.com</b></span>
+    <span>📷 <b>@legoutdulien</b></span>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="phead"><div class="brand">Le Goût du <span class="a">Lien</span></div><div class="tag">Protocole cuisinière</div></div>
+
+    <div class="sec">
+      <h2 style="font-size:21px">Objectif</h2>
+      <div class="accent-line" style="margin:10px 0 12px"></div>
+      <p>Permettre à chaque cuisinière LGDL de réaliser une prestation de batch cooking autonome, efficace et constante, en appliquant une méthode claire et duplicable.</p>
+      <p style="font-weight:700;color:var(--green-dark);margin-top:8px">Résultat attendu : 5 plats cuisinés en 3 h, une cuisine impeccable, une cliente satisfaite et fidélisée.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">1</div><h2>Avant la semaine</h2></div>
+      <p class="sub-h">Réception des commandes</p>
+      <ul class="clean">
+        <li>La cliente sélectionne ses 5 plats via l'application.</li>
+        <li>Vérifier les plats choisis.</li>
+        <li>Identifier les allergies, les contraintes matérielles et les spécificités de la cliente.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">2</div><h2>Préparation obligatoire</h2></div>
+      <p>Étape non négociable, à réaliser <strong>avant l'intervention</strong>. L'objectif est d'arriver chez la cliente avec un plan clair, sans aucune improvisation.</p>
+      <p class="sub-h">À faire pour chaque cliente</p>
+      <ul class="clean">
+        <li>Lister les 5 plats.</li>
+        <li>Construire un ordre de production écrit.</li>
+      </ul>
+      <p class="sub-h">Ordre de production LGDL (obligatoire)</p>
+      <ol class="order">
+        <li>Lancer les cuissons longues (four, mijoté…)</li>
+        <li>Lancer les féculents (riz, pâtes, lentilles…)</li>
+        <li>Découper TOUS les légumes</li>
+        <li>Préparer les sauces et marinades</li>
+        <li>Assemblage final</li>
+      </ol>
+      <div class="callout crit">
+        <span class="lbl">Règles critiques</span>
+        <ul class="dont">
+          <li>Ne jamais cuisiner sans préparation complète.</li>
+          <li>Toujours respecter l'ordre déterminé en amont.</li>
+        </ul>
+        <ul class="do" style="margin-top:7px"><li>Tout doit être anticipé avant d'arriver.</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note"><span>Le Goût du Lien — Réseau de cuisinières à domicile</span><span>2 / 6</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="phead"><div class="brand">Le Goût du <span class="a">Lien</span></div><div class="tag">Protocole cuisinière</div></div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">3</div><h2>Préparation du matériel</h2></div>
+      <p class="sub-h">Kit LGDL conseillé</p>
+      <div class="kit">
+        <div>Robot multifonction</div>
+        <div>Bon couteau</div>
+        <div>Économe</div>
+        <div>Torchons propres</div>
+        <div>Tablier</div>
+        <div>Timer (téléphone)</div>
+      </div>
+      <p class="note">Aucun oubli toléré.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">4</div><h2>Avant l'intervention</h2></div>
+      <ul class="clean">
+        <li>Vérifier les courses (à faire ou déjà faites).</li>
+        <li>Vérifier l'adresse via l'application.</li>
+        <li>Tenue propre et soignée, tablier obligatoire.</li>
+        <li>Être à l'heure : ni en avance excessive, ni en retard.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">5</div><h2>Arrivée chez la cliente</h2></div>
+      <p class="sub-h">Comportement attendu</p>
+      <ul class="clean">
+        <li>Dire bonjour avec le sourire.</li>
+        <li>Être professionnelle et agréable.</li>
+        <li>Rappeler les plats prévus.</li>
+      </ul>
+      <p class="sub-h">Vérification rapide</p>
+      <ul class="clean">
+        <li>Plan de travail disponible et cuisine fonctionnelle.</li>
+        <li>Matériel suffisant.</li>
+        <li>5 à 7 contenants minimum.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-note"><span>Le Goût du Lien — Réseau de cuisinières à domicile</span><span>3 / 6</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="phead"><div class="brand">Le Goût du <span class="a">Lien</span></div><div class="tag">Protocole cuisinière</div></div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">6</div><h2>Organisation de la session (3 h)</h2></div>
+      <p>Le timing doit être respecté strictement, du début à la fin de la prestation.</p>
+      <div class="tl">
+        <div class="tlrow">
+          <div class="t"><b>0h00 – 0h15</b><span>Installation</span></div>
+          <div class="c"><ul class="clean"><li>Lavage des mains.</li><li>Sortir tout le matériel.</li><li>Sortir tous les ingrédients.</li></ul></div>
+        </div>
+        <div class="tlrow">
+          <div class="t"><b>0h15 – 1h00</b><span>Mise en place</span></div>
+          <div class="c"><ul class="clean"><li>Préchauffer le four.</li><li>Éplucher et découper TOUS les légumes.</li><li>Préparer tous les ingrédients, organisés par recette.</li></ul><p class="note">Tout doit être prêt avant la cuisson.</p></div>
+        </div>
+        <div class="tlrow">
+          <div class="t"><b>1h00 – 2h30</b><span>Cuisson &amp; assemblage</span></div>
+          <div class="c"><ul class="clean"><li>Lancer les féculents en premier, puis les autres recettes.</li><li>Utiliser le timer, obligatoirement.</li><li>Respecter les temps, les températures et l'ordre défini.</li></ul></div>
+        </div>
+        <div class="tlrow">
+          <div class="t"><b>2h30 – 3h00</b><span>Nettoyage &amp; finalisation</span></div>
+          <div class="c"><ul class="clean"><li>Nettoyer entièrement la cuisine.</li><li>Faire toute la vaisselle.</li><li>Ranger le matériel et laisser un espace impeccable.</li></ul></div>
+        </div>
+      </div>
+      <div class="callout crit">
+        <span class="lbl">Interdits pendant la cuisson</span>
+        <ul class="dont"><li>Improviser.</li><li>Changer l'ordre.</li><li>Oublier une cuisson.</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note"><span>Le Goût du Lien — Réseau de cuisinières à domicile</span><span>4 / 6</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="phead"><div class="brand">Le Goût du <span class="a">Lien</span></div><div class="tag">Protocole cuisinière</div></div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">7</div><h2>Règles d'hygiène</h2></div>
+      <p class="sub-h">Lavage des mains</p>
+      <ul class="clean"><li>À l'arrivée.</li><li>Après chaque manipulation de viande.</li><li>Régulièrement pendant la session.</li></ul>
+      <p class="sub-h">Ustensiles et propreté</p>
+      <ul class="clean"><li>Un ustensile pour une seule préparation.</li><li>Plan de travail propre en continu.</li><li>Aucun déchet accumulé.</li></ul>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">8</div><h2>Finalisation des plats</h2></div>
+      <ul class="clean">
+        <li>Plats remplis correctement, ni vides ni débordants.</li>
+        <li>Plats laissés ouverts tant qu'ils sont chauds.</li>
+        <li>Refroidissement avant fermeture.</li>
+      </ul>
+      <p class="sub-h">Conservation</p>
+      <ul class="clean"><li>Frigo ou congélateur selon l'indication.</li><li>Informations disponibles sur l'application.</li></ul>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">9</div><h2>Relation client</h2></div>
+      <p>L'objectif est de créer un lien humain de qualité, gage de fidélisation.</p>
+      <p class="sub-h">En fin de session</p>
+      <ul class="clean">
+        <li>Expliquer la conservation et le réchauffage.</li>
+        <li>Répondre aux questions.</li>
+        <li>Être à l'écoute.</li>
+      </ul>
+      <div class="callout">La cliente doit se sentir rassurée, accompagnée et en confiance.</div>
+    </div>
+  </div>
+  <div class="footer-note"><span>Le Goût du Lien — Réseau de cuisinières à domicile</span><span>5 / 6</span></div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="topbar"></div>
+  <div class="pad">
+    <div class="phead"><div class="brand">Le Goût du <span class="a">Lien</span></div><div class="tag">Protocole cuisinière</div></div>
+
+    <div class="sec">
+      <div class="sechead"><div class="n">10</div><h2>Règles fondamentales</h2></div>
+      <p class="sub-h">Interdits</p>
+      <ul class="dont"><li>Improviser.</li><li>Modifier le protocole.</li><li>Négliger l'hygiène.</li></ul>
+      <p class="sub-h">Obligations</p>
+      <ul class="do"><li>Respecter la méthode.</li><li>Être organisée.</li><li>Être ponctuelle.</li><li>Être professionnelle et agréable.</li></ul>
+    </div>
+
+    <div class="quote">
+      <div class="ph">Philosophie LGDL</div>
+      <p>« Une cuisinière LGDL ne réfléchit pas pendant l'action. Elle applique une méthode simple, efficace et constante. »</p>
+    </div>
+
+    <div class="valid">
+      <h3>Validation d'une prestation</h3>
+      <ul class="do">
+        <li>Les 5 plats sont réalisés.</li>
+        <li>Le timing est respecté.</li>
+        <li>La cuisine est impeccable.</li>
+        <li>La cliente est satisfaite.</li>
+      </ul>
+    </div>
+
+    <p class="endline">Bienvenue dans Le Goût du Lien — un service humain, structuré et exigeant.</p>
+  </div>
+  <div class="footer-note"><span>Le Goût du Lien — Réseau de cuisinières à domicile</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>
