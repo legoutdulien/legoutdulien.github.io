@@ -213,6 +213,19 @@ section.soft { background: var(--bg-soft); }
 .cook-card .body { padding: 22px; }
 .cook-card h3 { margin-bottom: 2px; }
 .cook-card .loc { color: var(--green); font-weight: 600; font-size: .92rem; margin-bottom: 10px; }
+.cook-card .cook-text { color: var(--muted); }
+.cook-card .cook-text p { margin: 0 0 10px; }
+.cook-card .cook-text p:last-child { margin-bottom: 0; }
+.cook-card .cook-text.collapsed { max-height: 4.6em; overflow: hidden; position: relative; }
+.cook-card .cook-text.collapsed::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2em;
+  background: linear-gradient(rgba(255,255,255,0), #fff);
+}
+.cook-card .cook-toggle {
+  background: none; border: none; padding: 0; margin-top: 8px;
+  color: var(--green); font-weight: 600; font-size: .85rem; cursor: pointer;
+}
+.cook-card .cook-toggle:hover { text-decoration: underline; }
 .cook-card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tag { background: var(--sage); color: var(--green-dark); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
 
