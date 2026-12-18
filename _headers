@@ -1,0 +1,13 @@
+/protocole.html
+  X-Robots-Tag: noindex, nofollow
+/protocole
+  X-Robots-Tag: noindex, nofollow
+/plaquette.html
+  X-Robots-Tag: noindex, nofollow
+/plaquette
+  X-Robots-Tag: noindex, nofollow
+
+/images/*
+  Cache-Control: public, max-age=2592000
+/styles.css
+  Cache-Control: public, max-age=86400
