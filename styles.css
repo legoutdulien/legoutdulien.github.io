@@ -346,3 +346,9 @@ section.soft { background: var(--bg-soft); }
   .footer-grid { grid-template-columns: 1fr; }
   section { padding: 54px 0; }
 }
+
+.cook-card .cook-photo { display: block; }
+.cook-card h3 a, .cook-card .loc a { color: inherit; text-decoration: none; }
+.cook-card h3 a:hover, .cook-card .loc a:hover { color: var(--orange); }
+.cook-card .cook-sector { display: inline-block; margin-top: 14px; font-weight: 700; font-size: .92rem; color: var(--green); text-decoration: none; }
+.cook-card .cook-sector:hover { color: var(--orange); }
